@@ -131,20 +131,20 @@ def compute_metrics(pred):
 # ================================================================
 training_args = Seq2SeqTrainingArguments(
     output_dir=output_dir_lora,
-    learning_rate=1e-4,                         # Taux d'apprentissage un peu plus élevé pour LoRA
-    per_device_train_batch_size=4,              # Ajustez selon la mémoire GPU disponible
-    per_device_eval_batch_size=4,
-    gradient_accumulation_steps=1,
+    learning_rate=1e-4,
+    per_device_train_batch_size=1,               # Réduire à 1
+    per_device_eval_batch_size=1,
+    gradient_accumulation_steps=4,               # Augmenter pour simuler un batch plus grand
     warmup_ratio=0.1,
-    num_train_epochs=5,                         # Ajustez selon la taille de votre dataset
+    num_train_epochs=5,
     seed=42,
     optim="adamw_torch",
     adam_beta1=0.9,
     adam_beta2=0.999,
     adam_epsilon=1e-08,
     lr_scheduler_type="linear",
-    fp16=True,                                  # Précision mixte (AMP)
-    fp16_full_eval=True,
+    fp16=False,                                  # Désactiver fp16
+    bf16=False,
     logging_steps=10,
     report_to=["tensorboard"],
     remove_unused_columns=False,
@@ -153,11 +153,11 @@ training_args = Seq2SeqTrainingArguments(
     save_total_limit=2,
     predict_with_generate=True,
     generation_max_length=225,
-    dataloader_num_workers=4,
+    dataloader_num_workers=0,                    # Éviter les problèmes de multiprocessing CPU
     load_best_model_at_end=True,
     metric_for_best_model="wer",
     greater_is_better=False,
-    push_to_hub=False,                          # On poussera manuellement à la fin
+    push_to_hub=False,
 )
 
 total_train_batch_size = (
