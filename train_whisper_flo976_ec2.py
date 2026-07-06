@@ -27,12 +27,12 @@ login(mon_token)
 # ================================================================
 model_name = "Flo976/whisper-malagasy-medium"          # Modèle pré-entraîné sur 146h de malgache
 dataset_path = "./mon_dataset"                        # Dossier contenant les audios et metadata.csv
-output_dir_lora = "./whisper-malagasy-medium-lora"    # Sauvegarde intermédiaire LoRA
-output_dir_full = "./whisper-malagasy-medium-full"    # Modèle complet fusionné
+output_dir_lora = "./whisper-malagasy-medium-lora-v2"    # Sauvegarde intermédiaire LoRA
+output_dir_full = "./whisper-malagasy-medium-full-v2"    # Modèle complet fusionné
 language = "mg"
 task = "transcribe"
-hub_lora_id = "Tongasoa/whisper-malagasy-medium-lora"   # Optionnel, pour sauvegarder LoRA
-hub_full_id = "Tongasoa/whisper-malagasy-medium-full"   # Le modèle complet final
+hub_lora_id = "Tongasoa/whisper-malagasy-medium-lora-v2"   # Optionnel, pour sauvegarder LoRA
+hub_full_id = "Tongasoa/whisper-malagasy-medium-full-v2"   # Le modèle complet final
 
 # ================================================================
 # 2. Chargement du processeur et du modèle de base
